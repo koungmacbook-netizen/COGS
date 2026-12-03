@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu Costing – Mom’s Touch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans+Lao:wght@400;600&display=swap">
+<style>
+:root{--bg:#faf7f2;--sf:#fff;--tx:#2a2420;--mu:#7a6f66;--bd:#e6ddd1;--ac:#c2410c;--ac2:#fde8d8;--ok:#15803d;--bad:#b91c1c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1815;--sf:#26221e;--tx:#f1ebe3;--mu:#a29789;--bd:#3a342d;--ac:#fb923c;--ac2:#3b2a1c;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:14px/1.45 "Noto Sans Thai","Noto Sans Lao",system-ui,-apple-system,sans-serif}
+.app{display:flex;min-height:100vh}nav{width:190px;background:var(--sf);border-right:1px solid var(--bd);padding:16px 10px;position:sticky;top:0;height:100vh;flex:none}
+nav h1{font-size:15px;margin:0 8px 14px;color:var(--ac)}nav button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:10px;border-radius:8px;font:inherit;cursor:pointer;margin-bottom:2px}
+nav button.on{background:var(--ac2);color:var(--ac);font-weight:600}main{flex:1;min-width:0;padding:18px}
+h2{margin:0 0 12px;font-size:18px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input,select,button.b{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:7px 9px;min-width:0}
+input[type=number]{width:100px}button.b{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button.d{color:var(--bad)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--sf)}table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--bd)}th{font-size:12px;color:var(--mu);font-weight:600}td.n,th.n{text-align:right}tr.cl{cursor:pointer}tr.cl:hover{background:var(--ac2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.k{background:var(--bg);border-radius:10px;padding:10px}.k small{display:block;color:var(--mu);font-size:12px}.k b{font-size:17px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mu{color:var(--mu);font-size:12px}
+dialog{border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--tx);padding:18px;width:min(520px,94vw)}dialog::backdrop{background:#0008}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f label{display:block;font-size:12px;color:var(--mu)}.f input,.f select{width:100%}.f .w{grid-column:1/-1}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:18px}.mc{background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden;cursor:pointer}.mc:hover{border-color:var(--ac)}.mc img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.ph{display:flex;align-items:center;justify-content:center;font-size:34px;background:var(--ac2)}.mb{padding:9px 10px;font-size:13px}.ip{width:120px;flex:none}.ip img,.ip .ph{border-radius:10px}.gh{margin:14px 0 8px;font-size:15px}
+.pl{display:flex;gap:14px;align-items:flex-start}.pl section{flex:1;min-width:0}.cats{width:190px;flex:none;position:sticky;top:12px;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:6px}.cats button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:none;color:var(--tx);font:inherit;padding:8px 10px;border-radius:8px;cursor:pointer}.cats button.on{background:var(--ac2);color:var(--ac);font-weight:600}.cats span{color:var(--mu);font-size:12px}
+.lang{display:flex;gap:4px;margin-top:14px}.lang button{text-align:center;padding:6px 4px;border:1px solid var(--bd)!important}.lang button.on{border-color:var(--ac)!important}
+@media(max-width:720px){.lang{margin:0 0 0 auto;flex:none}.lang button{width:auto}.pl{flex-direction:column}.cats{width:100%;display:flex;overflow-x:auto;position:static;gap:4px}.cats button{white-space:nowrap;width:auto}.app{flex-direction:column}nav{width:100%;height:auto;position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:8px;border-right:0;border-bottom:1px solid var(--bd);overflow-x:auto}nav h1{display:none}nav button{white-space:nowrap;width:auto;margin:0}main{padding:12px}}
+.app{flex-direction:column}
+nav{width:100%;height:auto;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;padding:8px 14px;border-right:0;border-bottom:1px solid var(--bd);overflow-x:auto}
+nav h1{display:block;margin:0 12px 0 0;white-space:nowrap}
+nav button{display:inline-block;width:auto;white-space:nowrap;margin:0;padding:8px 12px}
+.lang{margin:0 0 0 auto;flex:none;display:flex;gap:4px}.lang button{padding:6px 10px}
+main{width:100%;max-width:1240px;margin:0 auto}.cats{top:64px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--bd);margin:-4px -4px 14px;padding:0 4px}
+.tb{border:0;border-bottom:2px solid transparent;background:none;color:var(--mu);font:inherit;padding:9px 12px;cursor:pointer;white-space:nowrap}.tb.on{color:var(--ac);border-color:var(--ac);font-weight:600}.tb span{font-size:12px;opacity:.7}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}#toast.show{opacity:1}
+@media(max-width:720px){nav h1{display:none}nav{padding:6px 8px}main{padding:12px}}
+</style></head><body><div class="app"><nav id="nav"></nav><main id="main"></main></div>
+<dialog id="dlg"></dialog>
+<script>
+const SEED={"products":[{"id":"MT00000100","code":100,"name":"LETTUCE ICEBURG","lao":"","cat":"vegetable","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":0.95,"price":80000},{"id":"MT00000101","code":101,"name":"ONION","lao":"","cat":"vegetable","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":0.95,"price":20000},{"id":"MT00000102","code":102,"name":"TOMATO","lao":"","cat":"vegetable","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":0.95,"price":40000},{"id":"MT00000103","code":103,"name":"PICKLE","lao":"","cat":"vegetable","pack":"UNIT x 360G","conv":360,"unit":"g","yld":1,"price":46000},{"id":"MT00000104","code":104,"name":"CARROT","lao":"","cat":"vegetable","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":0.85,"price":13000},{"id":"MT00000105","code":105,"name":"CABBAGE","lao":"","cat":"vegetable","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":0.95,"price":20000},{"id":"MT00000106","code":106,"name":"PURPLE CABBAGE","lao":"","cat":"vegetable","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":0.95,"price":35000},{"id":"MT00000107","code":107,"name":"WHITE RADISH","lao":"","cat":"vegetable","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":0.95,"price":13000},{"id":"MT00000110","code":110,"name":"CHICKEN HALF SPICY","lao":"","cat":"chicken","pack":"UNIT x 580G","conv":1000,"unit":"g","yld":1,"price":80000},{"id":"MT00000111","code":111,"name":"BIG THIGH BONELESS MAX 750G","lao":"","cat":"chicken","pack":"UNIT x 450G","conv":1000,"unit":"g","yld":1,"price":85000},{"id":"MT00000112","code":112,"name":"BIG THIGH BONELESS BASIC 450G","lao":"","cat":"chicken","pack":"UNIT x 750G","conv":1000,"unit":"g","yld":1,"price":85000},{"id":"MT00000113","code":113,"name":"CHICKEN THIGH PATTY","lao":"","cat":"chicken","pack":"UNIT x 1KG x 125*8PCS","conv":1000,"unit":"g","yld":1,"price":85000},{"id":"MT00000114","code":114,"name":"CHICKEN BREAST PATTY","lao":"","cat":"chicken","pack":"UNIT x 1KG x 125*8PCS","conv":1000,"unit":"g","yld":1,"price":76000},{"id":"MT00000120","code":120,"name":"HOT SPICE M SEASONING","lao":"","cat":"chicken","pack":"UNIT x 20KG","conv":20000,"unit":"g","yld":1,"price":3278000},{"id":"MT00000121","code":121,"name":"BREAST SEASONING","lao":"","cat":"chicken","pack":"UNIT x 20KG","conv":20000,"unit":"g","yld":1,"price":2272600},{"id":"MT00000119","code":119,"name":"BURGER BUN","lao":"","cat":"process","pack":"UNIT x 6PCS","conv":6,"unit":"pcs","yld":1,"price":30000},{"id":"MT00000115","code":115,"name":"WHITE CHEESE","lao":"","cat":"process","pack":"UNIT x 1KG x 84PCS","conv":84,"unit":"g","yld":1,"price":274000},{"id":"MT00000108","code":108,"name":"EGG FRY","lao":"","cat":"process","pack":"UNIT  x 30PCS","conv":30,"unit":"pcs","yld":0.95,"price":95000},{"id":"MT00000109","code":109,"name":"HAM","lao":"","cat":"process","pack":"UNIT x 1BAG x 20 PCS","conv":20,"unit":"pcs","yld":1,"price":62000},{"id":"MT00000116","code":116,"name":"BATTER MIX","lao":"","cat":"cooking","pack":"UNIT x 1.88KG","conv":1880,"unit":"g","yld":1,"price":164633.33},{"id":"MT00000117","code":117,"name":"OIL (PREMIUM)","lao":"","cat":"cooking","pack":"UNIT x 15KG","conv":15000,"unit":"g","yld":1,"price":919600.0},{"id":"MT00000118","code":118,"name":"NISHIN FLOUR","lao":"","cat":"cooking","pack":"UNIT x 20KG","conv":20000,"unit":"g","yld":0.98,"price":125029},{"id":"MT00000122","code":122,"name":"MOM'S BURGER SAUCE DRESSING","lao":"","cat":"sauce","pack":"UNIT x 2KG x 5kG","conv":10000,"unit":"g","yld":1,"price":1084600},{"id":"MT00000123","code":123,"name":"MOM'S CHEESE SAUCE","lao":"","cat":"sauce","pack":"UNIT x 2KG x 5kG","conv":10000,"unit":"g","yld":1,"price":1599400},{"id":"MT00000124","code":124,"name":"MOM'S WHITE GARLIC SAUCE","lao":"","cat":"sauce","pack":"UNIT x 2KG x 5kG","conv":10000,"unit":"g","yld":1,"price":783200},{"id":"MT00000125","code":125,"name":"SICHUAN-STYLE SPICY SAUCE","lao":"","cat":"sauce","pack":"UNIT x 2KG x 5kG","conv":10000,"unit":"g","yld":1,"price":1001000},{"id":"MT00000126","code":126,"name":"MOM'S HERB SAUCE","lao":"","cat":"sauce","pack":"UNIT x 2KG x 5kG","conv":10000,"unit":"g","yld":1,"price":616000},{"id":"MT00000127","code":127,"name":"T.I SAUCE","lao":"","cat":"sauce","pack":"UNIT x 2KG x 5kG","conv":10000,"unit":"g","yld":1,"price":778800},{"id":"MT00000128","code":128,"name":"MOM'S NEW YANGYEOM SAUCE","lao":"","cat":"sauce","pack":"UNIT x 2KG x 5kG","conv":10000,"unit":"g","yld":1,"price":598400},{"id":"MT00000129","code":129,"name":"SOY GARLIC SAUCE","lao":"","cat":"sauce","pack":"UNIT x 2KG x 5KG","conv":10000,"unit":"g","yld":1,"price":959200},{"id":"MT00000130","code":130,"name":"KETCHUP","lao":"","cat":"sauce","pack":"UINIT x 1 BOX x 100PCS","conv":100,"unit":"pcs","yld":1,"price":62364},{"id":"MT00000141","code":141,"name":"HONEY MUSTARD","lao":"","cat":"sauce","pack":"UNIT 200EA/BOX","conv":200,"unit":"pcs","yld":1,"price":8794},{"id":"MT00000148","code":148,"name":"THIGH FLEX BURGER WRAPPER","lao":"","cat":"wraping","pack":"UNIT 1000EA/BOX","conv":1000,"unit":"pcs","yld":1,"price":796400.0},{"id":"MT00000149","code":149,"name":"BERGER WRAPPER","lao":"","cat":"wraping","pack":"UNIT 1000EA/BOX","conv":1000,"unit":"pcs","yld":1,"price":528000},{"id":"MT00000153","code":153,"name":"LOGO TAPE","lao":"","cat":"wraping","pack":"UNIT 200ROLL/BOX","conv":40000,"unit":"g","yld":1,"price":490600},{"id":"MT00000157","code":157,"name":"CAJUN FRIES","lao":"","cat":"sizdish","pack":"UNIT x 2KG/BAG x 6BAG/BOX","conv":12000,"unit":"g","yld":0.7,"price":800800},{"id":"MT00000158","code":158,"name":"HERB CHEESESTICK","lao":"","cat":"sizdish","pack":"UNIT x 1KG/BAG/50EA x 4BAG/BOX","conv":200,"unit":"g","yld":1,"price":789800},{"id":"MT00000159","code":159,"name":"MOM'S TOUCH CHEESE BALL","lao":"","cat":"sizdish","pack":"UNIT 28G/EA x 50EA x 4BAG/BOX","conv":200,"unit":"pcs","yld":1,"price":1192400},{"id":"MT00000139","code":139,"name":"BOX TRAY (HALF)","lao":"","cat":"Take away","pack":"UNIT 200EA/BOX","conv":200,"unit":"pcs","yld":1,"price":176000},{"id":"MT00000140","code":140,"name":"BOX TRAY (WHOLE)","lao":"","cat":"Take away","pack":"UNIT 200EA/BOX","conv":200,"unit":"pcs","yld":1,"price":198000},{"id":"MT00000135","code":135,"name":"CHICKEN BOX (HALF)","lao":"","cat":"Take away","pack":"UNIT 1,000EA/BOX","conv":100,"unit":"pcs","yld":1,"price":415800.0},{"id":"MT00000136","code":136,"name":"CHICKEN BOX (WHOLE)","lao":"","cat":"Take away","pack":"UNIT 1,000EA/BOX","conv":100,"unit":"pcs","yld":1,"price":572000},{"id":"MT00000145","code":145,"name":"SNACK BAG (R)","lao":"","cat":"Take away","pack":"UNIT 1000EA/BOX","conv":1000,"unit":"pcs","yld":1,"price":448800.0},{"id":"MT00000146","code":146,"name":"SNACK BAG (L)","lao":"","cat":"Take away","pack":"UNIT 1000EA/BOX","conv":1000,"unit":"pcs","yld":1,"price":479600},{"id":"MT00000132","code":132,"name":"SINGLE BOX","lao":"","cat":"Take away","pack":"UNIT 200EA/BOX","conv":200,"unit":"pcs","yld":1,"price":490600},{"id":"MT00000142","code":142,"name":"PLASTIC BAG (MINI)","lao":"","cat":"Take away","pack":"UNIT 200EA x 5BAG/BOX","conv":1000,"unit":"pcs","yld":1,"price":404800.0},{"id":"MT00000170","code":170,"name":"PLASTIC BAG (S)","lao":"","cat":"Take away","pack":"UNIT 200EA x 5BAG/BOX","conv":1000,"unit":"pcs","yld":1,"price":530200},{"id":"MT00000144","code":144,"name":"PLASTIC BAG (M)","lao":"","cat":"Take away","pack":"UNIT 200EA x 5BAG/BOX","conv":1000,"unit":"pcs","yld":1,"price":690800},{"id":"MT00000131","code":131,"name":"NAPKINS (LOGO)","lao":"","cat":"Take away","pack":"UNIT 500EA x 20 BAG/BOX","conv":10000,"unit":"pcs","yld":1,"price":433400},{"id":"MT00000152","code":152,"name":"WET TISSUE (LOGO)","lao":"","cat":"Take away","pack":"UNIT 200EA x 3BAG/BOX","conv":600,"unit":"pcs","yld":1,"price":239800},{"id":"MT00000150","code":150,"name":"PAPER TRAY MAT","lao":"","cat":"Take away","pack":"UNIT 2,000EA/BOX","conv":2000,"unit":"pcs","yld":1,"price":880000},{"id":"MT00000137","code":137,"name":"DRINK CUP (16OZ )","lao":"","cat":"drink","pack":"UNIT 50EA x 20BAG/BOX","conv":1000,"unit":"pcs","yld":1,"price":701800},{"id":"MT00000138","code":138,"name":"DRINK CUP 16OZ LID (1000EA)","lao":"","cat":"drink","pack":"UNIT 100EA x 10BAG/BOX","conv":1000,"unit":"pcs","yld":1,"price":209000},{"id":"MT00000169","code":169,"name":"STRAW (STRAIGHT)","lao":"","cat":"drink","pack":"UNIT 500EA x 20BAG/BOX","conv":10000,"unit":"pcs","yld":1,"price":704000},{"id":"MT00000133","code":133,"name":"DRINK CUP CARRIER (1 CUP)","lao":"","cat":"drink","pack":"UNIT 1,000EA/BOX","conv":1000,"unit":"pcs","yld":1,"price":589600},{"id":"MT00000134","code":134,"name":"DRINK CUP CARRIER (2 CUPS)","lao":"","cat":"drink","pack":"UNIT 1,000EA/BOX","conv":1000,"unit":"pcs","yld":1,"price":748000},{"id":"MT00000154","code":154,"name":"PLASTIC FORK (100EA)","lao":"","cat":"Utensil","pack":"UNIT 100EA/BAG x 20BAG/BOX","conv":2000,"unit":"pcs","yld":1,"price":673200},{"id":"MT00000155","code":155,"name":"PLASTIC KNIFE (100EA)","lao":"","cat":"Utensil","pack":"UNIT 100EA/BAG x 20BAG/BOX","conv":2000,"unit":"pcs","yld":1,"price":719400.0},{"id":"MT00000156","code":156,"name":"PAPER SPOON","lao":"","cat":"Utensil","pack":"UNIT 500EA x 6BAG/BOX","conv":3000,"unit":"pcs","yld":1,"price":431200.0},{"id":"MT00000160","code":160,"name":"DAEJANG KIMCHI","lao":"","cat":"Seasoning","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":0.95,"price":77000},{"id":"MT00000161","code":161,"name":"GARLIC POWDER","lao":"","cat":"Seasoning","pack":"UNIT x 500G","conv":500,"unit":"g","yld":1,"price":165000},{"id":"MT00000163","code":163,"name":"REAL MAYONNAISE BEAST FOOD","lao":"","cat":"Seasoning","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":0.98,"price":105000},{"id":"MT00000164","code":164,"name":"WHITE VINEGAR","lao":"","cat":"Seasoning","pack":"UINT x 5KG","conv":5000,"unit":"g","yld":1,"price":84000},{"id":"MT00000165","code":165,"name":"SUGAR","lao":"","cat":"Seasoning","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":1,"price":22000},{"id":"MT00000166","code":166,"name":"SPRITE","lao":"","cat":"Seasoning","pack":"UINT x 450ML","conv":450,"unit":"ml","yld":1,"price":6250},{"id":"MT00000167","code":167,"name":"SALT","lao":"","cat":"Seasoning","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":1,"price":12000},{"id":"MT00000168","code":168,"name":"BLACK PEPPER","lao":"","cat":"Seasoning","pack":"UNIT x 1KG","conv":1000,"unit":"g","yld":1,"price":110000},{"id":"MT00000172","code":172,"name":"COKE POSTMIX 20 L","lao":"","cat":"Seasoning","pack":"UNIT 1 BOX x 20 L","conv":120000,"unit":"ml","yld":0.98,"price":950000},{"id":"MT00000173","code":173,"name":"CO2 TANK","lao":"","cat":"Seasoning","pack":"UNIT 1 TANK x 9KG","conv":9000,"unit":"g","yld":1,"price":0}],"menus":[{"name":"Thigh Burger","lao":"","cat":"Burger Single","lines":[["MT00000119",1],["MT00000122",32],["MT00000101",8],["MT00000103",6],["MT00000100",15],["MT00000113",130],["MT00000149",1],["MT00000117",16],["MT00000116",13],["MT00000120",2],["MT00000118",15],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":69000},{"name":"Spicy Thigh Berger","lao":"","cat":"Burger Single","lines":[["MT00000119",1],["MT00000125",32],["MT00000101",8],["MT00000103",6],["MT00000100",15],["MT00000113",130],["MT00000149",1],["MT00000117",16],["MT00000116",13],["MT00000120",2],["MT00000118",15],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":69000},{"name":"Thigh Flex Burger","lao":"","cat":"Burger Single","lines":[["MT00000119",1],["MT00000122",40],["MT00000101",16],["MT00000103",12],["MT00000100",15],["MT00000102",10],["MT00000115",1],["MT00000123",10],["MT00000113",260],["MT00000148",1],["MT00000117",32],["MT00000116",26],["MT00000120",4],["MT00000118",30],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":128000},{"name":"Incredible Burger","lao":"","cat":"Burger Single","lines":[["MT00000119",1],["MT00000127",16],["MT00000101",8],["MT00000103",6],["MT00000100",15],["MT00000109",2],["MT00000108",1],["MT00000126",24],["MT00000113",130],["MT00000149",1],["MT00000117",16],["MT00000116",13],["MT00000120",2],["MT00000118",15],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":95000},{"name":"White Garlic Burger","lao":"","cat":"Burger Single","lines":[["MT00000119",1],["MT00000124",32],["MT00000101",8],["MT00000103",6],["MT00000109",2],["MT00000115",1],["MT00000113",130],["MT00000149",1],["MT00000117",16],["MT00000116",13],["MT00000120",2],["MT00000118",15],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":86000},{"name":"Deep Cheese Thigh Burger","lao":"","cat":"Burger Single","lines":[["MT00000119",1],["MT00000122",16],["MT00000101",8],["MT00000103",6],["MT00000100",15],["MT00000123",32],["MT00000113",130],["MT00000149",1],["MT00000117",16],["MT00000116",13],["MT00000120",2],["MT00000118",15],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":79000},{"name":"Fillet Burger","lao":"","cat":"Burger Single","lines":[["MT00000119",1],["MT00000122",32],["MT00000103",8],["MT00000102",6],["MT00000100",15],["MT00000114",130],["MT00000149",1],["MT00000117",16],["MT00000116",13],["MT00000121",2],["MT00000118",15],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":68000},{"name":"Deep Cheese Burger","lao":"","cat":"Burger Single","lines":[["MT00000119",1],["MT00000122",16],["MT00000101",8],["MT00000103",6],["MT00000100",15],["MT00000123",32],["MT00000114",130],["MT00000149",1],["MT00000117",16],["MT00000116",13],["MT00000121",2],["MT00000118",15],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":75000},{"name":"Thigh Burger Set","lao":"","cat":"Burger Set","lines":[["MT00000119",1],["MT00000122",32],["MT00000101",6],["MT00000103",6],["MT00000100",15],["MT00000113",130],["MT00000149",1],["MT00000117",29],["MT00000116",13],["MT00000120",2],["MT00000118",15],["MT00000157",100],["MT00000145",1],["MT00000130",1],["MT00000172",300],["MT00000137",1],["MT00000138",1],["MT00000133",1],["MT00000169",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":109000},{"name":"Spicy Thigh Burger Set","lao":"","cat":"Burger Set","lines":[["MT00000119",1],["MT00000125",32],["MT00000101",6],["MT00000103",6],["MT00000100",15],["MT00000113",130],["MT00000149",1],["MT00000117",29],["MT00000116",13],["MT00000120",2],["MT00000118",15],["MT00000157",100],["MT00000145",1],["MT00000130",1],["MT00000172",300],["MT00000137",1],["MT00000138",1],["MT00000133",1],["MT00000169",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":109000},{"name":"Thigh Flex Burger Set","lao":"","cat":"Burger Set","lines":[["MT00000119",1],["MT00000122",40],["MT00000101",12],["MT00000103",6],["MT00000100",15],["MT00000113",260],["MT00000123",10],["MT00000102",10],["MT00000115",1],["MT00000149",1],["MT00000117",45],["MT00000116",26],["MT00000120",4],["MT00000118",30],["MT00000157",100],["MT00000145",1],["MT00000130",1],["MT00000172",300],["MT00000137",1],["MT00000138",1],["MT00000133",1],["MT00000169",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":165000},{"name":"Incredible Burger Set","lao":"","cat":"Burger Set","lines":[["MT00000119",1],["MT00000127",16],["MT00000103",6],["MT00000101",6],["MT00000100",15],["MT00000109",2],["MT00000108",1],["MT00000126",24],["MT00000113",130],["MT00000149",1],["MT00000117",29],["MT00000116",13],["MT00000120",2],["MT00000118",15],["MT00000157",100],["MT00000145",1],["MT00000130",1],["MT00000172",300],["MT00000137",1],["MT00000138",1],["MT00000133",1],["MT00000169",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":132000},{"name":"White Garlic Thigh Burger Set","lao":"","cat":"Burger Set","lines":[["MT00000119",1],["MT00000124",32],["MT00000101",6],["MT00000103",6],["MT00000100",15],["MT00000113",130],["MT00000149",1],["MT00000117",29],["MT00000116",13],["MT00000120",0],["MT00000118",15],["MT00000157",100],["MT00000145",1],["MT00000130",1],["MT00000172",300],["MT00000137",1],["MT00000138",1],["MT00000133",1],["MT00000169",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":108000},{"name":"White Garlic Burger Set","lao":"","cat":"Burger Set","lines":[["MT00000119",1],["MT00000124",32],["MT00000101",6],["MT00000103",6],["MT00000100",15],["MT00000114",130],["MT00000149",1],["MT00000117",29],["MT00000116",13],["MT00000121",2],["MT00000118",15],["MT00000157",100],["MT00000145",1],["MT00000130",1],["MT00000172",300],["MT00000137",1],["MT00000138",1],["MT00000133",1],["MT00000169",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":105000},{"name":"Deep Cheese Thigh Burger Set","lao":"","cat":"Burger Set","lines":[["MT00000119",1],["MT00000122",16],["MT00000101",6],["MT00000103",6],["MT00000100",15],["MT00000113",130],["MT00000123",32],["MT00000149",1],["MT00000117",29],["MT00000116",13],["MT00000120",2],["MT00000118",15],["MT00000157",100],["MT00000145",1],["MT00000130",1],["MT00000172",300],["MT00000137",1],["MT00000138",1],["MT00000133",1],["MT00000169",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":119000},{"name":"Deep Cheese Burger Set","lao":"","cat":"Burger Set","lines":[["MT00000119",1],["MT00000122",16],["MT00000101",6],["MT00000103",6],["MT00000100",15],["MT00000114",130],["MT00000123",32],["MT00000149",1],["MT00000117",29],["MT00000116",13],["MT00000121",2],["MT00000118",15],["MT00000157",100],["MT00000145",1],["MT00000130",1],["MT00000172",300],["MT00000137",1],["MT00000138",1],["MT00000133",1],["MT00000169",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":115000},{"name":"Fillet Burger Set","lao":"","cat":"Burger Set","lines":[["MT00000119",1],["MT00000122",32],["MT00000102",10],["MT00000103",6],["MT00000100",15],["MT00000113",130],["MT00000149",1],["MT00000117",29],["MT00000116",13],["MT00000120",2],["MT00000118",15],["MT00000157",100],["MT00000145",1],["MT00000130",1],["MT00000172",300],["MT00000137",1],["MT00000138",1],["MT00000133",1],["MT00000169",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":110000},{"name":"Fried Chicken Half","lao":"","cat":"Chicken Menu","lines":[["MT00000110",580],["MT00000141",1],["MT00000117",60],["MT00000116",51],["MT00000120",7.54],["MT00000118",60],["MT00000150",1],["MT00000135",1],["MT00000154",1],["MT00000155",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":160000},{"name":"Fried Chicken Whole","lao":"","cat":"Chicken Menu","lines":[["MT00000110",1160],["MT00000141",2],["MT00000117",120],["MT00000116",102],["MT00000120",15.08],["MT00000118",120],["MT00000150",0],["MT00000140",1],["MT00000136",1],["MT00000154",1],["MT00000155",1],["MT00000144",1],["MT00000131",1]],"manual":0,"rrp":310000},{"name":"Soy Garlic Sauce Chicken Half","lao":"","cat":"Chicken Menu","lines":[["MT00000110",580],["MT00000129",90],["MT00000117",60],["MT00000116",51],["MT00000120",7.54],["MT00000118",60],["MT00000150",0],["MT00000139",1],["MT00000135",1],["MT00000154",1],["MT00000155",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":185000},{"name":"Soy Garlic Sauce Chicken Whole","lao":"","cat":"Chicken Menu","lines":[["MT00000110",1160],["MT00000129",180],["MT00000117",120],["MT00000116",102],["MT00000120",15.08],["MT00000118",120],["MT00000150",0],["MT00000140",1],["MT00000136",1],["MT00000154",1],["MT00000155",1],["MT00000144",1],["MT00000131",1]],"manual":0,"rrp":360000},{"name":"Yang Nyeom Sauce Chicken Half","lao":"","cat":"Chicken Menu","lines":[["MT00000110",580],["MT00000128",150],["MT00000117",60],["MT00000116",51],["MT00000120",7.54],["MT00000118",60],["MT00000150",0],["MT00000139",1],["MT00000135",1],["MT00000154",1],["MT00000155",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":185000},{"name":"Yang Nyeom Sauce Chicken Whole","lao":"","cat":"Chicken Menu","lines":[["MT00000110",1160],["MT00000128",300],["MT00000117",120],["MT00000116",102],["MT00000120",15.08],["MT00000118",120],["MT00000150",0],["MT00000140",1],["MT00000136",1],["MT00000154",1],["MT00000155",1],["MT00000144",1],["MT00000131",1]],"manual":0,"rrp":360000},{"name":"Fried Chicken Big Thigh Bonless (Basic)","lao":"","cat":"Chicken Menu","lines":[["MT00000111",450],["MT00000141",1],["MT00000117",51],["MT00000116",60],["MT00000120",5.85],["MT00000118",60],["MT00000150",1],["MT00000139",1],["MT00000135",1],["MT00000154",1],["MT00000155",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":140000},{"name":"Fried Chicken Big Thigh Bonless (Max)","lao":"","cat":"Chicken Menu","lines":[["MT00000112",750],["MT00000141",2],["MT00000117",85.17],["MT00000116",100.2],["MT00000120",9.75],["MT00000118",100.2],["MT00000150",1],["MT00000140",1],["MT00000136",1],["MT00000154",1],["MT00000155",1],["MT00000144",1],["MT00000131",1]],"manual":0,"rrp":229000},{"name":"Soy Garlic Sauce Big Thigh Bonless (Basic)","lao":"","cat":"Chicken Menu","lines":[["MT00000111",450],["MT00000129",100],["MT00000117",51],["MT00000116",60],["MT00000120",5.85],["MT00000118",60],["MT00000150",1],["MT00000139",1],["MT00000135",1],["MT00000154",1],["MT00000155",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":165000},{"name":"Soy Garlic Sauce Big Thigh Bonless (Max)","lao":"","cat":"Chicken Menu","lines":[["MT00000112",750],["MT00000129",140],["MT00000117",85.17],["MT00000116",100.2],["MT00000120",9.75],["MT00000118",100.2],["MT00000150",1],["MT00000139",1],["MT00000135",1],["MT00000154",1],["MT00000155",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":259000},{"name":"Yang Nyeom Sauce Big Thigh Bonless (Basic)","lao":"","cat":"Chicken Menu","lines":[["MT00000111",450],["MT00000128",200],["MT00000117",51],["MT00000116",60],["MT00000120",5.85],["MT00000118",60],["MT00000150",1],["MT00000139",1],["MT00000135",1],["MT00000154",1],["MT00000155",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":175000},{"name":"Yang Nyeom Sauce Big Thigh Bonless (Max)","lao":"","cat":"Chicken Menu","lines":[["MT00000112",750],["MT00000128",300],["MT00000117",85.17],["MT00000116",100.2],["MT00000120",9.75],["MT00000118",100.2],["MT00000150",1],["MT00000140",1],["MT00000136",1],["MT00000154",1],["MT00000155",1],["MT00000144",1],["MT00000131",1]],"manual":0,"rrp":275000},{"name":"Hot Cheese (Basic)","lao":"","cat":"Chicken Menu","lines":[["MT00000111",450],["MT00000125",140],["MT00000128",40],["MT00000123",30],["MT00000122",16],["MT00000117",51],["MT00000116",60],["MT00000120",5.85],["MT00000118",60],["MT00000150",1],["MT00000139",1],["MT00000135",1],["MT00000154",1],["MT00000155",1],["MT00000170",1],["MT00000131",1]],"manual":0,"rrp":205000},{"name":"Hot Cheese (Max)","lao":"","cat":"Chicken Menu","lines":[["MT00000112",750],["MT00000125",200],["MT00000128",70],["MT00000123",40],["MT00000122",20],["MT00000117",85.17],["MT00000116",100.2],["MT00000120",9.75],["MT00000118",100.2],["MT00000150",1],["MT00000140",1],["MT00000136",1],["MT00000154",1],["MT00000155",1],["MT00000144",1],["MT00000131",1]],"manual":0,"rrp":320000},{"name":"Cajun Potato R","lao":"","cat":"Side Menu","lines":[["MT00000157",85],["MT00000117",13],["MT00000145",1],["MT00000130",1],["MT00000142",1],["MT00000131",1]],"manual":0,"rrp":29000},{"name":"Cajun Potato L","lao":"","cat":"Side Menu","lines":[["MT00000157",170],["MT00000117",16],["MT00000145",1],["MT00000130",1],["MT00000142",1],["MT00000131",1]],"manual":0,"rrp":52000},{"name":"Cheese Fries","lao":"","cat":"Side Menu","lines":[["MT00000157",130],["MT00000123",25],["MT00000117",16],["MT00000132",1],["MT00000154",1],["MT00000142",1],["MT00000131",1]],"manual":0,"rrp":56000},{"name":"Cheese Ball","lao":"","cat":"Side Menu","lines":[["MT00000159",2],["MT00000117",7],["MT00000145",1],["MT00000142",1],["MT00000131",1]],"manual":0,"rrp":36000},{"name":"Cheese Stick (2pcs)","lao":"","cat":"Side Menu","lines":[["MT00000158",2],["MT00000117",5],["MT00000145",1],["MT00000142",1],["MT00000131",1],["MT00000107",1500],["MT00000164",300],["MT00000165",396],["MT00000167",6],["MT00000164",100],["MT00000166",200],["MT00000165",150],["MT00000161",8],["MT00000168",4],["MT00000105",1000],["MT00000106",200],["MT00000104",600],["MT00000163",1000],["MT00000160",70]],"manual":0,"rrp":25000},{"name":"COKE (16oz)","lao":"","cat":"Beverage","lines":[["MT00000172",300],["MT00000137",1],["MT00000169",1],["MT00000133",1]],"manual":0,"rrp":20000}]};
+const KEY='mt_cost_v1';
+let S,tab='products',curM=null,curF=null,armed=null,q='',qc='',qm='',qs='',draft=null,edit=false,curT=null,editT=false,qk='',qkq='',pend=null;
+const cur=()=>tab==='new'?draft:tab==='test'?S.tests.find(x=>x.id===curT):M(curM);
+const $=s=>document.querySelector(s);
+const fmt=n=>isFinite(n)?Math.round(n).toLocaleString('en-US'):'–';
+const f2=n=>isFinite(n)?(+n).toLocaleString('en-US',{maximumFractionDigits:2}):'–';
+const pc=n=>isFinite(n)?(n*100).toFixed(1)+'%':'–';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function init(pre){
+  try{S=pre||JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+  if(!S){
+    S={cfg:{vat:10,target:35,round:1000},products:SEED.products,menus:SEED.menus.map((m,i)=>({id:'M'+(i+1),name:m.name,lao:'',cat:m.cat,lines:m.lines,manual:m.rrp})),families:[],n:100};
+    const g=n=>(S.menus.find(m=>m.name===n)||{}).id;
+    const it=[['Thigh Burger',2],['Cajun Potato L',1],['COKE (16oz)',2]].filter(x=>g(x[0])).map(x=>({t:'m',r:g(x[0]),q:x[1]}));
+    S.families.push({id:'F1',name:'Family Set A (ตัวอย่าง)',lao:'',items:it,price:300000});
+  }
+  const catOf=n=>n<=107?'ผัก · Vegetable':n<=114?'เนื้อสัตว์ · Meat':[115,119,157,158,159].includes(n)?'อาหารแปรรูป · Processed':[116,117,118].includes(n)?'แป้ง/น้ำมัน · Cooking':[120,121,160,161,162,163,164,165,167,168].includes(n)?'เครื่องปรุง · Seasoning':(n>=122&&n<=130||n===141)?'ซอส · Sauce':[166,172,173].includes(n)?'เครื่องดื่ม · Beverage':'บรรจุภัณฑ์ · Packaging';
+  if((S.v||0)<2){S.products.forEach(p=>{if(/^MT\d+$/.test(p.id))p.cat=catOf(+p.id.slice(2))});S.v=2}
+  if(!S.stock){S.stock={};S.min={};S.products.forEach(p=>{if(p.price>0&&p.conv){S.stock[p.id]=p.conv*10;S.min[p.id]=p.conv*2}})}
+  S.min=S.min||{};S.moves=S.moves||[];S.tests=S.tests||[];
+  if(!S.testSeeded){S.testSeeded=1;const b=S.menus.find(x=>x.name==='Thigh Burger');if(b)S.tests.push({id:'T1',name:'Thigh Burger test',lao:'',cat:'Test',lines:b.lines.map(l=>[...l]),manual:b.manual,img:'',batches:5,log:[]})}
+  curT=S.tests[0]?.id;curM=S.menus[0]?.id;curF=S.families[0]?.id;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const P=id=>S.products.find(p=>p.id===id);
+const uc=p=>p&&p.conv&&p.yld?p.price/(p.conv*p.yld):0;
+const mCost=m=>m.lines.reduce((a,[id,u])=>a+u*uc(P(id)),0);
+const M=id=>S.menus.find(m=>m.id===id);
+const itCost=i=>i.t==='m'?(M(i.r)?mCost(M(i.r)):0)*i.q:uc(P(i.r))*i.q;
+const sug=c=>{const x=c/(S.cfg.target/100);return{exc:x,inc:Math.ceil(x*(1+S.cfg.vat/100)/S.cfg.round)*S.cfg.round}};
+const D=[
+['ใช้ทดลองสูตร ตัดสต๊อกได้ที่นี่เท่านั้น แท็บ เพิ่มเมนูใหม่ และ เมนูอาหาร ไม่ตัดสต๊อก','Use this to trial recipes. Stock is deducted only here — Add New Menu and Menu Items never touch stock.','ໃຊ້ທົດລອງສູດ. ຕັດສະຕັອກໄດ້ຢູ່ບ່ອນນີ້ເທົ່ານັ້ນ ແຖບ ເພີ່ມເມນູໃໝ່ ແລະ ເມນູອາຫານ ບໍ່ຕັດສະຕັອກ'],
+['สต๊อกเริ่มต้นเป็นตัวเลขตัวอย่าง (10 หน่วยซื้อต่อสินค้า)','Starting stock is sample data (10 purchase units per item)','ສະຕັອກເລີ່ມຕົ້ນເປັນຕົວເລກຕົວຢ່າງ (10 ຫົວໜ່ວຍຊື້ຕໍ່ສິນຄ້າ)'],
+['ประวัติการเคลื่อนไหวสต๊อก','Stock movements','ປະຫວັດການເຄື່ອນໄຫວສະຕັອກ'],
+['ตัดสต๊อก (เมนูทดสอบ)','Test menu deduction','ຕັດສະຕັອກ (ເມນູທົດລອງ)'],
+['คืนสต๊อก (ยกเลิก)','Stock returned (undo)','ຄືນສະຕັອກ (ຍົກເລີກ)'],
+['ยังไม่มีการเคลื่อนไหว','No movements yet','ຍັງບໍ່ມີການເຄື່ອນໄຫວ'],
+['โหลดสูตรจากเมนูเดิม…','Load recipe from an existing menu…','ໂຫຼດສູດຈາກເມນູເດີມ…'],
+['เทียบเท่า (หน่วยซื้อ)','In purchase units','ທຽບເທົ່າ (ຫົວໜ່ວຍຊື້)'],
+['ยกเลิกการตัดล่าสุด','Undo last deduction','ຍົກເລີກການຕັດຄັ້ງຫຼ້າສຸດ'],
+['บันทึกเป็นเมนูอาหาร','Save as Menu Item','ບັນທຶກເປັນເມນູອາຫານ'],
+['จำนวนครั้งที่ทดลอง','Number of test batches','ຈຳນວນຄັ້ງທີ່ທົດລອງ'],
+['ต้นทุนรวมทุกครั้ง','Total cost (all batches)','ຕົ້ນທຶນລວມທຸກຄັ້ງ'],
+['มูลค่าสต๊อกรวม','Total stock value','ມູນຄ່າສະຕັອກລວມ'],
+['ลบเมนูทดสอบนี้','Delete this test','ລຶບເມນູທົດລອງນີ້'],
+['ยังไม่มีเมนูทดสอบ','No test menus yet','ຍັງບໍ່ມີເມນູທົດລອງ'],
+['เพิ่มเมนูทดสอบ','Add test menu','ເພີ່ມເມນູທົດລອງ'],
+['เมนูทดสอบใหม่','New test menu','ເມນູທົດລອງໃໝ່'],
+['ใช้รวมทั้งหมด','Total needed','ໃຊ້ລວມທັງໝົດ'],
+['สต๊อกคงเหลือ','In stock','ສະຕັອກຄົງເຫຼືອ'],
+['ต้นทุนต่อครั้ง','Cost per batch','ຕົ້ນທຶນຕໍ່ຄັ້ງ'],
+['ตัดสต๊อกแล้ว','Deducted','ຕັດສະຕັອກແລ້ວ'],
+['สต๊อกไม่พอ','Not enough stock','ສະຕັອກບໍ່ພໍ'],
+['สินค้าใกล้หมด','Low-stock items','ສິນຄ້າໃກ້ໝົດ'],
+['ปรับยอดสต๊อก','Adjust stock','ປັບຍອດສະຕັອກ'],
+['ตัดสต๊อก','Deduct stock','ຕັດສະຕັອກ'],
+['สต๊อกพอ','Stock OK','ສະຕັອກພໍ'],
+['สต๊อกสินค้า','Stock','ສະຕັອກສິນຄ້າ'],
+['เมนูทดสอบ','Test Menu','ເມນູທົດລອງ'],
+['ยอดคงเหลือ','On hand','ຍອດຄົງເຫຼືອ'],
+['ตั้งยอดเป็น','Set to','ຕັ້ງຍອດເປັນ'],
+['ตัดล่าสุด','Last deducted','ຕັດຄັ້ງຫຼ້າສຸດ'],
+['หมายเหตุ','Note','ໝາຍເຫດ'],
+['รับเข้า','Receive (+)','ຮັບເຂົ້າ'],
+['ตัดออก','Remove (−)','ຕັດອອກ'],
+['ขั้นต่ำ','Min level','ຂັ້ນຕ່ຳ'],
+['มูลค่า','Value','ມູນຄ່າ'],
+['สถานะ','Status','ສະຖານະ'],
+['ประเภท','Type','ປະເພດ'],
+['สินค้า','Product','ສິນຄ້າ'],
+['หน่วย','Unit','ຫົວໜ່ວຍ'],
+['เวลา','Time','ເວລາ'],
+['ใกล้หมด','Low','ໃກ້ໝົດ','',1],
+['หมด','Out','ໝົດ','',1],
+['ปกติ','OK','ປົກກະຕິ','',1],
+['Test','Test','ທົດລອງ','ทดสอบ',1],
+['บันทึกเมนูเรียบร้อยแล้ว','Menu saved','ບັນທຶກເມນູຮຽບຮ້ອຍແລ້ວ'],
+['ไปที่หน้าเมนูอาหาร','Go to Menu Items','ໄປທີ່ໜ້າເມນູອາຫານ'],
+['สร้างเมนูใหม่ต่อ','Create another menu','ສ້າງເມນູໃໝ່ຕໍ່'],
+['ต้องการทำอะไรต่อ?','What would you like to do next?','ຕ້ອງການເຮັດຫຍັງຕໍ່?'],
+['ไฟล์ .json เก็บสินค้า เมนู รูป สต๊อก เมนูทดสอบ และการตั้งค่าทั้งหมด','The .json file holds all products, menus, photos, stock, test menus and settings.','ໄຟລ໌ .json ເກັບສິນຄ້າ ເມນູ ຮູບ ສະຕັອກ ເມນູທົດລອງ ແລະ ການຕັ້ງຄ່າທັງໝົດ'],
+['ไฟล์ไม่ถูกต้อง ใช้ไฟล์ .json ที่สำรองจากแอปนี้เท่านั้น','Invalid file. Use a .json backup made by this app.','ໄຟລ໌ບໍ່ຖືກຕ້ອງ ໃຊ້ໄຟລ໌ .json ທີ່ສຳຮອງຈາກແອັບນີ້ເທົ່ານັ້ນ'],
+['ดาวน์โหลดไฟล์ไม่ได้ในมุมมองนี้ — คัดลอกข้อความด้านล่างแล้วบันทึกเป็นไฟล์ .json เอง','Download isn’t available in this view — copy the text below and save it as a .json file.','ບໍ່ສາມາດດາວໂຫຼດໄດ້ໃນມຸມມອງນີ້ — ສຳເນົາຂໍ້ຄວາມລຸ່ມນີ້ ແລ້ວບັນທຶກເປັນໄຟລ໌ .json ເອງ'],
+['ข้อมูลปัจจุบันจะถูกแทนที่ทั้งหมด','Current data will be completely replaced.','ຂໍ້ມູນປັດຈຸບັນຈະຖືກແທນທີ່ທັງໝົດ'],
+['สำรองข้อมูลเรียบร้อยแล้ว','Backup saved','ສຳຮອງຂໍ້ມູນຮຽບຮ້ອຍແລ້ວ'],
+['กู้คืนข้อมูลเรียบร้อยแล้ว','Data restored','ກູ້ຄືນຂໍ້ມູນຮຽບຮ້ອຍແລ້ວ'],
+['สำรองข้อมูล / กู้คืน','Backup / Restore','ສຳຮອງຂໍ້ມູນ / ກູ້ຄືນ'],
+['สำรองข้อมูล (Backup)','Back up data','ສຳຮອງຂໍ້ມູນ (Backup)'],
+['ยืนยันการกู้คืน','Confirm restore','ຢືນຢັນການກູ້ຄືນ'],
+['กู้คืนจากไฟล์','Restore from file','ກູ້ຄືນຈາກໄຟລ໌'],
+['กู้คืนข้อมูล','Restore data','ກູ້ຄືນຂໍ້ມູນ'],
+['สำรองล่าสุด','Last backup','ສຳຮອງຫຼ້າສຸດ'],
+['ยังไม่เคย','never','ຍັງບໍ່ເຄີຍ'],
+['คัดลอก','Copy','ສຳເນົາ'],
+['ปิด','Close','ປິດ','',1],
+['Product List · รายการสินค้า','Product List','ລາຍການສິນຄ້າ','รายการสินค้า'],
+['เมนู Set · เซ็ตครอบครัว','Set Menu · Family Sets','ເມນູເຊັດ · ເຊັດຄອບຄົວ'],
+['คิดสูตรและต้นทุนที่นี่ เสร็จแล้วกด “บันทึกเมนู” เมนูจะไปอยู่ในแท็บ เมนูอาหาร','Build the recipe and cost here. When done, press “Save menu” and it will appear in the Menu Items tab.','ຄິດສູດ ແລະ ຕົ້ນທຶນບ່ອນນີ້ ແລ້ວກົດ “ບັນທຶກເມນູ” ເມນູຈະໄປຢູ່ໃນແຖບ ເມນູອາຫານ'],
+['ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ (ยังไม่ซิงก์ข้ามเครื่อง)','Data is stored in this device’s browser (not synced across devices).','ຂໍ້ມູນເກັບໄວ້ໃນບຣາວເຊີຂອງເຄື່ອງນີ້ (ຍັງບໍ່ຊິງຂ້າມເຄື່ອງ)'],
+['กดอีกครั้งเพื่อยืนยัน รีเซ็ตข้อมูลตัวอย่าง','Press again to confirm resetting sample data','ກົດອີກຄັ້ງເພື່ອຢືນຢັນ ຣີເຊັດຂໍ້ມູນຕົວຢ່າງ'],
+['รีเซ็ตเป็นข้อมูลตัวอย่างจาก Excel','Reset to sample data from Excel','ຣີເຊັດເປັນຂໍ້ມູນຕົວຢ່າງຈາກ Excel'],
+['ต้องใส่ชื่อเมนูก่อนบันทึก','Enter a menu name before saving','ຕ້ອງໃສ່ຊື່ເມນູກ່ອນບັນທຶກ'],
+['กดอีกครั้งเพื่อยืนยันลบ','Press again to confirm delete','ກົດອີກຄັ້ງເພື່ອຢືນຢັນລຶບ'],
+['กดอีกครั้งเพื่อยืนยัน','Press again to confirm','ກົດອີກຄັ້ງເພື່ອຢືນຢັນ'],
+['ใส่ Product ID และชื่อสินค้า','Enter Product ID and product name','ໃສ່ Product ID ແລະ ຊື່ສິນຄ້າ'],
+['Product ID ซ้ำ','Duplicate Product ID','Product ID ຊ້ຳ'],
+['ยังไม่มี Family — กด “+ Family ใหม่”','No sets yet — press “+ New set”','ຍັງບໍ່ມີເຊັດ — ກົດ “+ ເຊັດໃໝ່”'],
+['ต้นทุน/หน่วย = ราคา ÷ (Conversion × Yield)','Cost/unit = price ÷ (Conversion × Yield)','ຕົ້ນທຶນ/ຫົວໜ່ວຍ = ລາຄາ ÷ (Conversion × Yield)'],
+['Conversion (ได้กี่ g / ml / ชิ้น ต่อ 1 หน่วยซื้อ)','Conversion (g / ml / pcs per purchase unit)','Conversion (ໄດ້ຈັກ g / ml / ຊິ້ນ ຕໍ່ 1 ຫົວໜ່ວຍຊື້)'],
+['เพิ่มวัตถุดิบจาก Product List…','Add ingredient from Product List…','ເພີ່ມວັດຖຸດິບຈາກ Product List…'],
+['เพิ่มเมนู / วัตถุดิบ…','Add menu / ingredient…','ເພີ່ມເມນູ / ວັດຖຸດິບ…'],
+['ราคากลยุทธ์ (ใส่เอง,','Strategy price (manual,','ລາຄາຍຸດທະສາດ (ໃສ່ເອງ,'],
+['ค้นหา ชื่อ / ID / code','Search name / ID / code','ຄົ້ນຫາ ຊື່ / ID / code'],
+['COGS เป้าหมายสูงสุด','Target max COGS','COGS ເປົ້າໝາຍສູງສຸດ'],
+['ราคาถ้าซื้อแยกเมนู','Price if bought separately','ລາຄາຖ້າຊື້ແຍກເມນູ'],
+['ราคาซื้อต่อหน่วย','Purchase price per unit','ລາຄາຊື້ຕໍ່ຫົວໜ່ວຍ'],
+['ราคาขายอัตโนมัติ','Auto selling price','ລາຄາຂາຍອັດຕະໂນມັດ'],
+['ใช้ราคาอัตโนมัติ','Use auto price','ໃຊ້ລາຄາອັດຕະໂນມັດ'],
+['ปัดราคาขึ้นทีละ','Round price up by','ປັດລາຄາຂຶ້ນເທື່ອລະ'],
+['คลิกแถวเพื่อแก้ไข','click a row to edit','ກົດແຖວເພື່ອແກ້ໄຂ'],
+['ยังไม่มีเมนู','No menus yet','ຍັງບໍ່ມີເມນູ'],
+['เพิ่มเมนูใหม่','Add New Menu','ເພີ່ມເມນູໃໝ່'],
+['เพิ่มสินค้าใหม่','Add new product','ເພີ່ມສິນຄ້າໃໝ່'],
+['เพิ่มสินค้า','Add product','ເພີ່ມສິນຄ້າ'],
+['รายการสินค้า','Product List','ລາຍການສິນຄ້າ'],
+['รูปประกอบเมนู','Menu photo','ຮູບປະກອບເມນູ'],
+['ต้นทุนต่อ 1','Cost per 1','ຕົ້ນທຶນຕໍ່ 1'],
+['ต้นทุนรวม','Total cost','ຕົ້ນທຶນລວມ'],
+['ต้นทุน + VAT','Cost + VAT','ຕົ້ນທຶນ + VAT'],
+['ต้นทุน/หน่วย','Cost/unit','ຕົ້ນທຶນ/ຫົວໜ່ວຍ'],
+['ต้นทุน','Cost','ຕົ້ນທຶນ'],
+['ส่วนลดเซ็ต','Set discount','ສ່ວນຫຼຸດເຊັດ'],
+['แก้ไขสินค้า','Edit product','ແກ້ໄຂສິນຄ້າ'],
+['แก้ไขเมนู','Edit menu','ແກ້ໄຂເມນູ'],
+['หน่วยซื้อ','Purchase unit','ຫົວໜ່ວຍຊື້'],
+['หน่วยใช้งาน','Usage unit','ຫົວໜ່ວຍໃຊ້ງານ'],
+['ชื่อเมนู','Menu name','ຊື່ເມນູ'],
+['ชื่อ Family','Set name','ຊື່ເຊັດ'],
+['ชื่อ (EN)','Name (EN)','ຊື່ (EN)'],
+['ชื่อ','Name','ຊື່'],
+['ຊື່ພາສາລາວ','Lao name','ຊື່ພາສາລາວ','ชื่อภาษาลาว'],
+['ຊື່ລາວ','Lao name','ຊື່ລາວ','ชื่อลาว'],
+['บันทึกเมนู','Save menu','ບັນທຶກເມນູ'],
+['บันทึก','Save','ບັນທຶກ'],
+['ยกเลิก','Cancel','ຍົກເລີກ'],
+['ล้างฟอร์ม','Clear form','ລ້າງຟອມ'],
+['ไม่พบเมนู','No menus found','ບໍ່ພົບເມນູ'],
+['ปริมาณใช้','Usage','ປະລິມານໃຊ້'],
+['ลบเมนูนี้','Delete this menu','ລຶບເມນູນີ້'],
+['ลบ Family นี้','Delete this set','ລຶບເຊັດນີ້'],
+['ลบรูป','Remove photo','ລຶບຮູບ'],
+['ลบ','Delete','ລຶບ'],
+['ค้นหาเมนู','Search menu','ຄົ້ນຫາເມນູ'],
+['เมนูใหม่','New menu','ເມນູໃໝ່'],
+['Family ใหม่','New set','ເຊັດໃໝ່'],
+['เมนูอาหาร','Menu Items','ເມນູອາຫານ'],
+['เมนู Set','Set Menu','ເມນູເຊັດ'],
+['เมนู','Menu','ເມນູ'],
+['วัตถุดิบ','Ingredient','ວັດຖຸດິບ'],
+['ทุกหมวด','All categories','ທຸກໝວດ'],
+['ทั้งหมด','All','ທັງໝົດ'],
+['ตั้งค่า','Settings','ການຕັ້ງຄ່າ'],
+['ตัวอย่าง','sample','ຕົວຢ່າງ'],
+['กำไร %','Profit %','ກຳໄລ %'],
+['กำไร','Profit','ກຳໄລ'],
+['จำนวน','Qty','ຈຳນວນ'],
+['ราคา','Price','ລາຄາ'],
+['ขาย','Sell','ຂາຍ'],
+['กลับ','Back','ກັບຄືນ'],
+['หมวด','Category','ໝວດ'],
+['รายการ','Item','ລາຍການ'],
+['Menu Costing','Menu Costing','ຕົ້ນທຶນເມນູ','ต้นทุนเมนู'],
+['ผัก · Vegetable','Vegetable','ຜັກ','ผัก',1],
+['เนื้อสัตว์ · Meat','Meat','ຊີ້ນສັດ','เนื้อสัตว์',1],
+['อาหารแปรรูป · Processed','Processed','ອາຫານແປຮູບ','อาหารแปรรูป',1],
+['แป้ง/น้ำมัน · Cooking','Flour & Oil','ແປ້ງ/ນ້ຳມັນ','แป้ง/น้ำมัน',1],
+['เครื่องปรุง · Seasoning','Seasoning','ເຄື່ອງປຸງ','เครื่องปรุง',1],
+['ซอส · Sauce','Sauce','ຊອດ','ซอส',1],
+['เครื่องดื่ม · Beverage','Beverage','ເຄື່ອງດື່ມ','เครื่องดื่ม',1],
+['บรรจุภัณฑ์ · Packaging','Packaging','ບັນຈຸພັນ','บรรจุภัณฑ์',1],
+['Burger Single','Single Burger','ເບີເກີດ່ຽວ','เบอร์เกอร์เดี่ยว',1],
+['Burger Set','Burger Set','ເບີເກີເຊັດ','เบอร์เกอร์เซ็ต',1],
+['Chicken Menu','Chicken Menu','ເມນູໄກ່','เมนูไก่',1],
+['Side Menu','Side Menu','ເມນູທານຄູ່','เมนูไซด์',1],
+['Beverage','Beverage','ເຄື່ອງດື່ມ','เครื่องดื่ม',1]
+].sort((a,b)=>b[0].length-a[0].length);
+const L=()=>(S&&S.lang)||'th';
+function tr(s){const i={th:3,en:1,lo:2}[L()],o=[];
+  for(const d of D){const v=d[i];if(v===undefined)continue;
+    if(d[4]){if(s.trim()===d[0]){s=s.replace(d[0],'\u0001'+o.length+'\u0002');o.push(v)}continue}
+    if(s.includes(d[0])){s=s.split(d[0]).join('\u0001'+o.length+'\u0002');o.push(v)}}
+  return s.replace(/\u0001(\d+)\u0002/g,(_,n)=>o[n])}
+function i18n(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{const p=n.parentNode;if(p.closest('datalist,script,style'))return;
+    if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',n.nodeValue);
+    const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v});
+  root.querySelectorAll('[placeholder]').forEach(e=>e.placeholder=tr(e.getAttribute('placeholder')));
+  root.querySelectorAll('optgroup[label]').forEach(e=>e.label=tr(e.getAttribute('label')));
+}
+function testPanel(m,c,bt){
+  const sh=m.lines.filter(([id,u])=>(S.stock[id]||0)<u*bt-1e-9),ok=m.lines.length&&!sh.length,n=(m.log||[]).length;
+  return `<div class="card"><div class="row"><label><b>จำนวนครั้งที่ทดลอง</b></label><input type="number" id="bt" min="1" value="${bt}"><select id="cpM"><option value="">โหลดสูตรจากเมนูเดิม…</option>${S.menus.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div>
+  <div class="grid"><div class="k"><small>ต้นทุนต่อครั้ง</small><b>${fmt(c)}</b></div><div class="k"><small>ต้นทุนรวมทุกครั้ง</small><b>${fmt(c*bt)}</b></div><div class="k"><small>สถานะ</small><b class="${ok?'ok':'bad'}">${!m.lines.length?'–':ok?'สต๊อกพอ':'สต๊อกไม่พอ ('+sh.length+')'}</b></div><div class="k"><small>ตัดสต๊อกแล้ว</small><b>${n}</b></div></div>
+  <div class="row" style="margin:12px 0 0"><button class="b p" data-act="deduct" ${ok?'':'disabled'}>✂️ ตัดสต๊อก</button>${n?'<button class="b" data-act="undoDeduct">↩ ยกเลิกการตัดล่าสุด</button>':''}</div></div>`}
+function testBtns(){return `<div class="row"><button class="b p" data-act="toMenu">💾 บันทึกเป็นเมนูอาหาร</button><button class="b d" data-act="delT">${armed==='T'?'กดอีกครั้งเพื่อยืนยันลบ':'ลบเมนูทดสอบนี้'}</button></div>`}
+function vTest(){
+  const T=S.tests.find(x=>x.id===curT);if(editT&&T)return vEdit(T,false,true);
+  return `<h2>🧪 เมนูทดสอบ (${S.tests.length})</h2><p class="mu">ใช้ทดลองสูตร ตัดสต๊อกได้ที่นี่เท่านั้น แท็บ เพิ่มเมนูใหม่ และ เมนูอาหาร ไม่ตัดสต๊อก</p><div class="row"><button class="b p" data-act="addT">+ เพิ่มเมนูทดสอบ</button></div>`
+  +(S.tests.length?`<div class="tw"><table><tr><th>ชื่อ</th><th class="n">ต้นทุนต่อครั้ง</th><th class="n">ตัดสต๊อกแล้ว</th><th>ตัดล่าสุด</th></tr>${S.tests.map(t=>{const g=(t.log||[]).at(-1);return `<tr class="cl" data-act="openT" data-id="${t.id}"><td>${esc(t.name)}</td><td class="n">${fmt(mCost(t))}</td><td class="n">${(t.log||[]).length}</td><td>${g?new Date(g.t).toLocaleString():'–'}</td></tr>`}).join('')}</table></div>`:'<p class="mu">ยังไม่มีเมนูทดสอบ</p>');
+}
+function vStock(){
+  const cats=[...new Set(S.products.map(p=>p.cat))],st=p=>S.stock[p.id]||0,mn=p=>S.min[p.id]||0;
+  const L=S.products.filter(p=>(!qk||p.cat===qk)&&(!qkq||(p.name+p.lao+p.id).toLowerCase().includes(qkq.toLowerCase())));
+  const val=S.products.reduce((a,p)=>a+st(p)*uc(p),0),low=S.products.filter(p=>st(p)<=0||(mn(p)>0&&st(p)<=mn(p))).length;
+  const stat=p=>st(p)<=0?['หมด','bad']:(mn(p)>0&&st(p)<=mn(p))?['ใกล้หมด','bad']:['ปกติ','ok'];
+  const ty={in:'รับเข้า',out:'ตัดออก',set:'ตั้งยอดเป็น',test:'ตัดสต๊อก (เมนูทดสอบ)',undo:'คืนสต๊อก (ยกเลิก)'};
+  const mv=S.moves.slice(0,15).map(x=>{const p=P(x.id);return `<tr><td>${new Date(x.t).toLocaleString()}</td><td>${esc(p?p.name:x.id)}</td><td>${ty[x.ty]||''}</td><td class="n ${x.d<0?'bad':'ok'}">${x.d>0?'+':''}${f2(x.d)}</td><td>${esc(x.n||'')}</td></tr>`}).join('');
+  return `<h2>📊 สต๊อกสินค้า</h2><div class="grid" style="margin-bottom:12px"><div class="k"><small>มูลค่าสต๊อกรวม (LAK)</small><b>${fmt(val)}</b></div><div class="k"><small>สินค้าใกล้หมด</small><b class="${low?'bad':'ok'}">${low}</b></div></div>
+  <div class="pl"><aside class="cats">${[['','ทั้งหมด',S.products.length],...cats.map(c=>[c,c,S.products.filter(p=>p.cat===c).length])].map(([k,l,n])=>`<button class="${qk===k?'on':''}" data-act="catK" data-c="${esc(k)}">${esc(l)} <span>${n}</span></button>`).join('')}</aside><section>
+  <div class="row"><input id="qkq" placeholder="ค้นหา ชื่อ / ID / code" value="${esc(qkq)}"></div>
+  <div class="tw"><table><tr><th>Product ID</th><th>ชื่อ</th><th class="n">ยอดคงเหลือ</th><th class="n">เทียบเท่า (หน่วยซื้อ)</th><th class="n">ขั้นต่ำ</th><th class="n">มูลค่า</th><th>สถานะ</th></tr>
+  ${L.map(p=>{const s=stat(p);return `<tr class="cl" data-act="stockEdit" data-id="${p.id}"><td>${esc(p.id)}</td><td>${esc(p.name)}<div class="mu">${esc(p.lao)}</div></td><td class="n">${f2(st(p))} ${p.unit}</td><td class="n">${p.conv?f2(st(p)/p.conv):'–'}</td><td class="n">${f2(mn(p))}</td><td class="n">${fmt(st(p)*uc(p))}</td><td class="${s[1]}">${s[0]}</td></tr>`}).join('')}</table></div>
+  <p class="mu">สต๊อกเริ่มต้นเป็นตัวเลขตัวอย่าง (10 หน่วยซื้อต่อสินค้า) · คลิกแถวเพื่อแก้ไข</p>
+  <h3 class="gh">ประวัติการเคลื่อนไหวสต๊อก</h3>${mv?`<div class="tw"><table><tr><th>เวลา</th><th>สินค้า</th><th>ประเภท</th><th class="n">จำนวน</th><th>หมายเหตุ</th></tr>${mv}</table></div>`:'<p class="mu">ยังไม่มีการเคลื่อนไหว</p>'}</section></div>`;
+}
+function editS(id){
+  const p=P(id);if(!p)return;const d=$('#dlg');
+  d.innerHTML=`<h3 style="margin-top:0">ปรับยอดสต๊อก</h3><p><b>${esc(p.name)}</b><br><span class="mu">ยอดคงเหลือ: ${f2(S.stock[id]||0)} ${p.unit}</span></p><div class="f"><div><label>ประเภท</label><select id="s_ty"><option value="in">รับเข้า</option><option value="out">ตัดออก</option><option value="set">ตั้งยอดเป็น</option></select></div><div><label>จำนวน</label><input id="s_q" type="number" step="any" value="0"></div><div><label>หน่วย</label><select id="s_u"><option value="u">${p.unit}</option><option value="p">หน่วยซื้อ (×${f2(p.conv)} ${p.unit})</option></select></div><div><label>ขั้นต่ำ (${p.unit})</label><input id="s_min" type="number" value="${S.min[id]||0}"></div><div class="w"><label>หมายเหตุ</label><input id="s_n"></div></div><div class="row" style="margin:14px 0 0"><button class="b p" data-act="saveS" data-id="${id}">บันทึก</button><button class="b" data-act="close">ยกเลิก</button></div>`;
+  d.showModal();i18n(d);
+}
+function savedDlg(m){const d=$('#dlg');d.innerHTML=`<h3 style="margin-top:0">✅ บันทึกเมนูเรียบร้อยแล้ว</h3><p><b>${esc(m.name)}</b></p><p class="mu">ต้องการทำอะไรต่อ?</p><div class="row" style="margin:14px 0 0"><button class="b p" data-act="newMore">➕ สร้างเมนูใหม่ต่อ</button><button class="b" data-act="goMenus" data-id="${m.id}">🍳 ไปที่หน้าเมนูอาหาร</button></div>`;d.showModal();i18n(d)}
+function toast(s){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=tr(s);e.className='show';clearTimeout(e._t);e._t=setTimeout(()=>e.className='',2600)}
+function msgDlg(s,extra=''){const d=$('#dlg');d.innerHTML=`<p>${esc(s)}</p>${extra}<div class="row" style="margin:14px 0 0"><button class="b" data-act="close">ปิด</button></div>`;d.showModal();i18n(d)}
+function restoreDlg(x){const d=$('#dlg');d.innerHTML=`<h3 style="margin-top:0">♻️ ยืนยันการกู้คืน</h3><p>${x.products.length} สินค้า · ${x.menus.length} เมนู · ${(x.tests||[]).length} เมนูทดสอบ · ${(x.families||[]).length} Set</p><p class="bad">ข้อมูลปัจจุบันจะถูกแทนที่ทั้งหมด</p><div class="row" style="margin:14px 0 0"><button class="b p" data-act="doRestore">กู้คืนข้อมูล</button><button class="b" data-act="close">ยกเลิก</button></div>`;d.showModal();i18n(d)}
+async function doBackup(){
+  const fn='menu-costing-backup-'+new Date().toISOString().slice(0,10)+'.json',data=JSON.stringify(S,null,1);
+  let dl=null;try{dl=typeof claude!=='undefined'?await claude.use('downloads'):null}catch(e){}
+  if(dl){try{await dl.save({filename:fn,data});S.lastBackup=Date.now();render();toast('สำรองข้อมูลเรียบร้อยแล้ว');return}catch(e){if(e&&e.code==='declined')return}}
+  msgDlg('ดาวน์โหลดไฟล์ไม่ได้ในมุมมองนี้ — คัดลอกข้อความด้านล่างแล้วบันทึกเป็นไฟล์ .json เอง',`<textarea id="bk" readonly style="width:100%;height:140px;font:12px monospace;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px">${esc(data)}</textarea><button class="b" data-act="copyJson">คัดลอก</button>`);
+}
+function render(){
+  $('#nav').innerHTML='<h1>🍔 Menu Costing</h1>'+[['products','📦 รายการสินค้า'],['stock','📊 สต๊อกสินค้า'],['new','➕ เพิ่มเมนูใหม่'],['test','🧪 เมนูทดสอบ'],['production','🍳 เมนูอาหาร'],['family','👨‍👩‍👧 เมนู Set'],['settings','⚙️ ตั้งค่า']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')+'<div class="lang"><button data-act="backup" title="Backup">💾</button>'+[['th','ไทย'],['lo','ລາວ'],['en','EN']].map(([k,l])=>`<button class="${L()===k?'on':''}" data-lang="${k}">${l}</button>`).join('')+'</div>';
+  $('#main').innerHTML={products:vProducts,stock:vStock,test:vTest,new:vNew,production:vProd,family:vFam,settings:vSet}[tab]();i18n($('#nav'));i18n($('#main'));document.documentElement.lang=L();
+  save();
+}
+function vProducts(){
+  const cats=[...new Set(S.products.map(p=>p.cat))];
+  const L=S.products.filter(p=>(!qc||p.cat===qc)&&(!q||(p.name+p.lao+p.id+p.code).toLowerCase().includes(q.toLowerCase())));
+  return `<h2>Product List · รายการสินค้า (${S.products.length})</h2><div class="pl"><aside class="cats">${[['','ทั้งหมด',S.products.length],...cats.map(c=>[c,c,S.products.filter(p=>p.cat===c).length])].map(([k,l,n])=>`<button class="${qc===k?'on':''}" data-act="cat" data-c="${esc(k)}">${esc(l)} <span>${n}</span></button>`).join('')}</aside><section>
+  <div class="row"><input id="q" placeholder="ค้นหา ชื่อ / ID / code" value="${esc(q)}"><button class="b p" data-act="addP">+ เพิ่มสินค้า</button></div>
+  <div class="tw"><table><tr><th>Product ID</th><th>Code</th><th>ชื่อ (EN)</th><th>ຊື່ລາວ</th><th>หมวด</th><th>หน่วยซื้อ</th><th class="n">Conversion</th><th class="n">Yield</th><th class="n">ราคา (LAK)</th><th class="n">ต้นทุน/หน่วย</th></tr>
+  ${L.map(p=>`<tr class="cl" data-act="editP" data-id="${p.id}"><td>${esc(p.id)}</td><td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${esc(p.lao)}</td><td>${esc(p.cat)}</td><td>${esc(p.pack)}</td><td class="n">${f2(p.conv)} ${p.unit}</td><td class="n">${pc(p.yld)}</td><td class="n">${fmt(p.price)}</td><td class="n">${f2(uc(p))} /${p.unit}</td></tr>`).join('')}</table></div>
+  <p class="mu">ต้นทุน/หน่วย = ราคา ÷ (Conversion × Yield) · คลิกแถวเพื่อแก้ไข</p></section></div>`;
+}
+function editP(id){
+  const p=id?{...P(id)}:{id:'MT'+String(S.n++).padStart(8,'0'),code:'',name:'',lao:'',cat:qc||S.products.at(-1)?.cat||'',pack:'',conv:1000,unit:'g',yld:1,price:0};
+  const d=$('#dlg');
+  d.innerHTML=`<h3 style="margin-top:0">${id?'แก้ไขสินค้า':'เพิ่มสินค้าใหม่'}</h3><div class="f">
+  <div><label>Product ID</label><input id="p_id" value="${esc(p.id)}" ${id?'disabled':''}></div><div><label>Items Code</label><input id="p_code" value="${esc(p.code)}"></div>
+  <div class="w"><label>ชื่อ (English)</label><input id="p_name" value="${esc(p.name)}"></div><div class="w"><label>ຊື່ພາສາລາວ</label><input id="p_lao" value="${esc(p.lao)}"></div>
+  <div><label>หมวด</label><input id="p_cat" list="cl" value="${esc(p.cat)}"><datalist id="cl">${[...new Set(S.products.map(x=>x.cat))].map(c=>`<option>${esc(c)}`).join('')}</datalist></div>
+  <div><label>หน่วยซื้อ (Pack size)</label><input id="p_pack" value="${esc(p.pack)}" placeholder="UNIT x 1KG"></div>
+  <div><label>Conversion (ได้กี่ g / ml / ชิ้น ต่อ 1 หน่วยซื้อ)</label><input id="p_conv" type="number" value="${p.conv}"></div>
+  <div><label>หน่วยใช้งาน</label><select id="p_unit">${['g','ml','pcs'].map(u=>`<option ${p.unit===u?'selected':''}>${u}</option>`).join('')}</select></div>
+  <div><label>Yield (%)</label><input id="p_yld" type="number" value="${+(p.yld*100).toFixed(2)}"></div><div><label>ราคาซื้อต่อหน่วย (LAK)</label><input id="p_price" type="number" value="${p.price}"></div>
+  <div class="w mu" id="p_prev"></div></div>
+  <div class="row" style="margin:14px 0 0"><button class="b p" data-act="saveP" data-id="${id||''}">บันทึก</button><button class="b" data-act="close">ยกเลิก</button>${id?'<button class="b d" data-act="delP" data-id="'+id+'">ลบ</button>':''}</div>`;
+  d.showModal();prev();i18n(d);
+}
+function prev(){const c=+$('#p_conv').value,y=+$('#p_yld').value/100,pr=+$('#p_price').value;$('#p_prev').textContent=tr('ต้นทุนต่อ 1')+' '+$('#p_unit').value+' = '+f2(c&&y?pr/(c*y):0)+' LAK'}
+function saveP(id){
+  const g=k=>$('#p_'+k).value.trim();
+  const p={id:id||g('id'),code:g('code'),name:g('name'),lao:g('lao'),cat:g('cat'),pack:g('pack'),conv:+g('conv'),unit:g('unit'),yld:+g('yld')/100,price:+g('price')};
+  if(!p.id||!p.name)return alert(tr('ใส่ Product ID และชื่อสินค้า'));
+  if(id)S.products[S.products.findIndex(x=>x.id===id)]=p;else{if(P(p.id))return alert(tr('Product ID ซ้ำ'));S.products.push(p)}
+  $('#dlg').close();render();
+}
+function summary(c,price,extra=''){
+  const s=sug(c),exc=price/(1+S.cfg.vat/100);
+  return `<div class="card"><div class="grid">
+  <div class="k"><small>ต้นทุนรวม (exc. VAT)</small><b>${fmt(c)}</b></div><div class="k"><small>ต้นทุน + VAT ${S.cfg.vat}%</small><b>${fmt(c*(1+S.cfg.vat/100))}</b></div>
+  <div class="k"><small>ราคาขายอัตโนมัติ (COGS ≤ ${S.cfg.target}%) inc. VAT</small><b class="ok">${fmt(s.inc)}</b><small>exc. VAT ${fmt(s.exc)} · COGS ${pc(c/(s.inc/(1+S.cfg.vat/100)))}</small></div></div></div>
+  <div class="card"><div class="row"><label><b>ราคากลยุทธ์ (ใส่เอง, inc. VAT)</b></label><input type="number" id="price" value="${price||''}" placeholder="0"><button class="b" data-act="useAuto" data-v="${s.inc}">ใช้ราคาอัตโนมัติ</button></div>
+  <div class="grid"><div class="k"><small>ขาย exc. VAT</small><b>${fmt(exc)}</b></div><div class="k"><small>VAT</small><b>${fmt(price-exc)}</b></div><div class="k"><small>กำไร (LAK)</small><b class="${exc-c>=0?'ok':'bad'}">${fmt(exc-c)}</b></div>
+  <div class="k"><small>กำไร %</small><b class="${exc-c>=0?'ok':'bad'}">${exc?pc((exc-c)/exc):'–'}</b></div><div class="k"><small>COGS %</small><b class="${exc&&c/exc>S.cfg.target/100?'bad':'ok'}">${exc?pc(c/exc):'–'}</b></div>${extra}</div></div>`;
+}
+function readImg(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};im.src=r.result};r.readAsDataURL(file)}
+function cardOf(m){const c=mCost(m),exc=m.manual/(1+S.cfg.vat/100),r=exc?c/exc:NaN;return `<div class="mc" data-act="openM" data-id="${m.id}">${m.img?`<img src="${m.img}" alt="">`:'<div class="ph">🍽</div>'}<div class="mb"><b>${esc(m.name)}</b><div class="mu">${esc(m.lao)}</div><div>ต้นทุน ${fmt(c)} · ขาย ${fmt(m.manual)}</div><div class="${r>S.cfg.target/100?'bad':'ok'}">COGS ${pc(r)}</div></div></div>`}
+function vList(){
+  const cats=[...new Set(S.menus.map(m=>m.cat))],L=S.menus.filter(m=>(!qm||m.cat===qm)&&(!qs||(m.name+m.lao).toLowerCase().includes(qs.toLowerCase())));
+  const tabs=[['',S.menus.length],...cats.map(c=>[c,S.menus.filter(m=>m.cat===c).length])];
+  return `<h2>เมนูอาหาร (${S.menus.length})</h2><div class="row"><input id="qs" placeholder="ค้นหาเมนู" value="${esc(qs)}"><button class="b p" data-tab="new">+ เพิ่มเมนูใหม่</button></div>
+  <div class="card"><div class="tabs">${tabs.map(([k,n])=>`<button class="tb ${qm===k?'on':''}" data-act="catM" data-c="${esc(k)}">${k?esc(k):'ทั้งหมด'} <span>${n}</span></button>`).join('')}</div>${L.length?`<div class="mg">${L.map(cardOf).join('')}</div>`:'<p class="mu">ไม่พบเมนู</p>'}</div>`;
+}
+function vProd(){return edit&&M(curM)?vEdit(M(curM),false):vList()}
+function vNew(){if(!draft)draft={id:'M'+(S.n++),name:'',lao:'',cat:S.menus.at(-1)?.cat||'Menu',lines:[],manual:0,img:''};return vEdit(draft,true)}
+function vEdit(m,isNew,T){
+  const cats=[...new Set(S.menus.map(x=>x.cat))],c=mCost(m),bt=T?(+m.batches||1):1,stk=id=>S.stock[id]||0;
+  const head=T?'<div class="row"><button class="b" data-act="backT">← กลับ</button><h2 style="margin:0">🧪 เมนูทดสอบ</h2></div><p class="mu">ใช้ทดลองสูตร ตัดสต๊อกได้ที่นี่เท่านั้น แท็บ เพิ่มเมนูใหม่ และ เมนูอาหาร ไม่ตัดสต๊อก</p>':isNew?'<h2>เพิ่มเมนูใหม่</h2><p class="mu">คิดสูตรและต้นทุนที่นี่ เสร็จแล้วกด “บันทึกเมนู” เมนูจะไปอยู่ในแท็บ เมนูอาหาร</p>':'<div class="row"><button class="b" data-act="back">← กลับ</button><h2 style="margin:0">แก้ไขเมนู</h2></div>';
+  return head+`<div class="card row"><div class="ip">${m.img?`<img src="${m.img}" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover">`:'<div class="ph">🍽</div>'}</div><div><label class="mu">รูปประกอบเมนู</label><br><input type="file" id="img" accept="image/*"> ${m.img?'<button class="b d" data-act="delImg">ลบรูป</button>':''}</div></div>
+  <div class="card"><div class="f"><div><label>ชื่อเมนู (EN)</label><input id="mn" value="${esc(m.name)}"></div><div><label>ຊື່ລາວ</label><input id="ml" value="${esc(m.lao)}"></div><div class="w"><label>หมวด</label><input id="mc" list="mcl" value="${esc(m.cat)}"><datalist id="mcl">${cats.map(x=>`<option>${esc(x)}`).join('')}</datalist></div></div></div>
+  <div class="tw"><table><tr><th>Product ID</th><th>วัตถุดิบ</th><th class="n">ต้นทุน/หน่วย</th><th class="n">ปริมาณใช้</th><th class="n">ต้นทุน (LAK)</th>${T?'<th class="n">ใช้รวมทั้งหมด</th><th class="n">สต๊อกคงเหลือ</th>':''}<th></th></tr>
+  ${m.lines.map(([id,u],i)=>{const p=P(id);return p?`<tr><td>${esc(id)}</td><td>${esc(p.name)}<div class="mu">${esc(p.lao)}</div></td><td class="n">${f2(uc(p))}</td><td class="n"><input type="number" step="any" class="ln" data-i="${i}" value="${u}"> ${p.unit}</td><td class="n">${fmt(u*uc(p))}</td>${T?`<td class="n">${f2(u*bt)}</td><td class="n ${stk(id)<u*bt-1e-9?'bad':'ok'}">${f2(stk(id))}</td>`:''}<td><button class="b d" data-act="delL" data-i="${i}">✕</button></td></tr>`:''}).join('')}
+  <tr><td colspan="4"><select id="addL"><option value="">+ เพิ่มวัตถุดิบจาก Product List…</option>${[...new Set(S.products.map(p=>p.cat))].map(g=>`<optgroup label="${esc(g)}">${S.products.filter(p=>p.cat===g).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select></td><td class="n"><b>${fmt(c)}</b></td>${T?'<td></td><td></td>':''}<td></td></tr></table></div><p></p>`
+  +(T?testPanel(m,c,bt):'')+summary(c,m.manual)+(T?testBtns():isNew?`<div class="row"><button class="b p" data-act="saveNew">💾 บันทึกเมนู</button><button class="b" data-act="cancelNew">ล้างฟอร์ม</button>${m.name.trim()?'':'<span class="bad">ต้องใส่ชื่อเมนูก่อนบันทึก</span>'}</div>`:`<button class="b d" data-act="delM">${armed==='M'?'กดอีกครั้งเพื่อยืนยันลบ':'ลบเมนูนี้'}</button>`);
+}
+function vFam(){
+  const F=S.families.find(x=>x.id===curF)||S.families[0];
+  let h=`<h2>เมนู Set · เซ็ตครอบครัว</h2><div class="row"><select id="selF">${S.families.map(x=>`<option value="${x.id}" ${F&&x.id===F.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="b p" data-act="addF">+ Family ใหม่</button></div>`;
+  if(!F)return h+'<p class="mu">ยังไม่มี Family — กด “+ Family ใหม่”</p>';
+  const c=F.items.reduce((a,i)=>a+itCost(i),0);
+  const sep=F.items.reduce((a,i)=>a+(i.t==='m'&&M(i.r)?M(i.r).manual*i.q:0),0);
+  return h+`<div class="card"><div class="f"><div><label>ชื่อ Family</label><input id="fn" value="${esc(F.name)}"></div><div><label>ຊື່ລາວ</label><input id="fl" value="${esc(F.lao)}"></div></div></div>
+  <div class="tw"><table><tr><th>รายการ</th><th class="n">จำนวน</th><th class="n">ต้นทุน (LAK)</th><th></th></tr>
+  ${F.items.map((i,k)=>{const n=i.t==='m'?M(i.r)?.name:P(i.r)?.name;return `<tr><td>${i.t==='m'?'🍽':'📦'} ${esc(n)}</td><td class="n"><input type="number" class="fq" data-i="${k}" value="${i.q}"></td><td class="n">${fmt(itCost(i))}</td><td><button class="b d" data-act="delI" data-i="${k}">✕</button></td></tr>`}).join('')}
+  <tr><td colspan="2"><select id="addI"><option value="">+ เพิ่มเมนู / วัตถุดิบ…</option><optgroup label="เมนู">${S.menus.map(m=>`<option value="m:${m.id}">${esc(m.name)}</option>`).join('')}</optgroup><optgroup label="วัตถุดิบ">${S.products.map(p=>`<option value="p:${p.id}">${esc(p.name)}</option>`).join('')}</optgroup></select></td><td class="n"><b>${fmt(c)}</b></td><td></td></tr></table></div><p></p>`
+  +summary(c,F.price,sep?`<div class="k"><small>ราคาถ้าซื้อแยกเมนู (inc. VAT)</small><b>${fmt(sep)}</b><small>ส่วนลดเซ็ต ${pc(1-F.price/sep)}</small></div>`:'')+`<button class="b d" data-act="delF">${armed==='F'?'กดอีกครั้งเพื่อยืนยันลบ':'ลบ Family นี้'}</button>`;
+}
+function vSet(){return `<h2>ตั้งค่า</h2><div class="card f"><div><label>VAT (%)</label><input type="number" id="cv" value="${S.cfg.vat}"></div><div><label>COGS เป้าหมายสูงสุด (%)</label><input type="number" id="ct" value="${S.cfg.target}"></div><div><label>ปัดราคาขึ้นทีละ (LAK)</label><input type="number" id="cr" value="${S.cfg.round}"></div></div>
+  <div class="card"><button class="b d" data-act="reset">${armed==='R'?'กดอีกครั้งเพื่อยืนยัน รีเซ็ตข้อมูลตัวอย่าง':'รีเซ็ตเป็นข้อมูลตัวอย่างจาก Excel'}</button><p class="mu">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ (ยังไม่ซิงก์ข้ามเครื่อง)</p></div>
+  <div class="card"><h3 style="margin-top:0">💾 สำรองข้อมูล / กู้คืน</h3><p class="mu">สำรองล่าสุด: ${S.lastBackup?new Date(S.lastBackup).toLocaleString():'ยังไม่เคย'}</p><div class="row"><button class="b p" data-act="backup">💾 สำรองข้อมูล (Backup)</button><button class="b" data-act="pickRestore">♻️ กู้คืนจากไฟล์</button><input type="file" id="rf" accept=".json,application/json" hidden></div><p class="mu">ไฟล์ .json เก็บสินค้า เมนู รูป สต๊อก เมนูทดสอบ และการตั้งค่าทั้งหมด</p></div>`}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab],[data-act],[data-lang]');if(!t)return;
+  if(t.dataset.lang){S.lang=t.dataset.lang;return render()}
+  if(t.dataset.tab){tab=t.dataset.tab;armed=null;if(tab==='production')edit=false;if(tab==='test')editT=false;return render()}
+  const a=t.dataset.act,m=cur(),F=S.families.find(x=>x.id===curF);
+  const arm=k=>armed===k?(armed=null,true):(armed=k,render(),false);
+  if(a==='cat'){qc=t.dataset.c;render()}else if(a==='addP')editP();else if(a==='editP')editP(t.dataset.id);else if(a==='close')$('#dlg').close();else if(a==='saveP')saveP(t.dataset.id);
+  else if(a==='delP'){if(arm('P')){S.products=S.products.filter(p=>p.id!==t.dataset.id);S.menus.forEach(m=>m.lines=m.lines.filter(l=>l[0]!==t.dataset.id));$('#dlg').close();render()}else t.textContent=tr('กดอีกครั้งเพื่อยืนยัน')}
+  else if(a==='backup')doBackup();
+  else if(a==='pickRestore')$('#rf').click();
+  else if(a==='doRestore'){$('#dlg').close();init(pend);pend=null;tab='settings';render();toast('กู้คืนข้อมูลเรียบร้อยแล้ว')}
+  else if(a==='copyJson'){const x=$('#bk');x.select();try{document.execCommand('copy')}catch(e){}}
+  else if(a==='catM'){qm=t.dataset.c;render()}
+  else if(a==='catK'){qk=t.dataset.c;render()}
+  else if(a==='stockEdit')editS(t.dataset.id);
+  else if(a==='saveS'){const id=t.dataset.id,p=P(id),ty=$('#s_ty').value,q=(+$('#s_q').value||0)*($('#s_u').value==='p'?p.conv:1),c0=S.stock[id]||0;const n=ty==='in'?c0+q:ty==='out'?Math.max(0,c0-q):q;S.min[id]=+$('#s_min').value||0;if(n!==c0)S.moves.unshift({t:Date.now(),id,d:n-c0,ty,n:$('#s_n').value});S.stock[id]=n;S.moves=S.moves.slice(0,300);$('#dlg').close();render()}
+  else if(a==='addT'){const x={id:'T'+(S.n++),name:'เมนูทดสอบใหม่',lao:'',cat:'Test',lines:[],manual:0,img:'',batches:1,log:[]};S.tests.push(x);curT=x.id;editT=true;render()}
+  else if(a==='openT'){curT=t.dataset.id;editT=true;render()}
+  else if(a==='backT'){editT=false;render()}
+  else if(a==='deduct'){const b=+m.batches||1;if(!m.lines.length||m.lines.some(([id,u])=>(S.stock[id]||0)<u*b-1e-9))return;m.lines.forEach(([id,u])=>{if(!u)return;S.stock[id]=(S.stock[id]||0)-u*b;S.moves.unshift({t:Date.now(),id,d:-u*b,ty:'test',n:m.name})});(m.log=m.log||[]).push({t:Date.now(),b,l:m.lines.map(x=>[...x])});S.moves=S.moves.slice(0,300);render()}
+  else if(a==='undoDeduct'){const g=(m.log||[]).pop();if(g){g.l.forEach(([id,u])=>{if(!u)return;S.stock[id]=(S.stock[id]||0)+u*g.b;S.moves.unshift({t:Date.now(),id,d:u*g.b,ty:'undo',n:m.name})});S.moves=S.moves.slice(0,300)}render()}
+  else if(a==='toMenu'){const x={id:'M'+(S.n++),name:m.name,lao:m.lao,cat:'Test',lines:m.lines.map(l=>[...l]),manual:m.manual||0,img:m.img||''};S.menus.push(x);curM=x.id;tab='production';edit=true;qm='';render()}
+  else if(a==='delT'){if(arm('T')){S.tests=S.tests.filter(x=>x!==m);curT=S.tests[0]?.id;editT=false;render()}}
+  else if(a==='openM'){curM=t.dataset.id;edit=true;render()}
+  else if(a==='back'){edit=false;render()}
+  else if(a==='delImg'){m.img='';render()}
+  else if(a==='cancelNew'){draft=null;render()}
+  else if(a==='saveNew'){if(!draft.name.trim())return;const sv=draft;S.menus.push(sv);curM=sv.id;draft=null;render();savedDlg(sv)}
+  else if(a==='newMore'){$('#dlg').close()}
+  else if(a==='goMenus'){$('#dlg').close();tab='production';edit=false;qm='';curM=t.dataset.id;render()}
+  else if(a==='addM'){const x={id:'M'+(S.n++),name:'เมนูใหม่',lao:'',cat:m?.cat||'Menu',lines:[],manual:0};S.menus.push(x);curM=x.id;qm='';render()}
+  else if(a==='delM'){if(arm('M')){S.menus=S.menus.filter(x=>x!==m);curM=S.menus[0]?.id;edit=false;render()}}
+  else if(a==='delL'){m.lines.splice(+t.dataset.i,1);render()}
+  else if(a==='useAuto'){(tab==='family'?F:m)[tab==='family'?'price':'manual']=+t.dataset.v;render()}
+  else if(a==='addF'){const x={id:'F'+(S.n++),name:'Family ใหม่',lao:'',items:[],price:0};S.families.push(x);curF=x.id;render()}
+  else if(a==='delF'){if(arm('F')){S.families=S.families.filter(x=>x!==F);curF=S.families[0]?.id;render()}}
+  else if(a==='delI'){F.items.splice(+t.dataset.i,1);render()}
+  else if(a==='reset'){if(arm('R')){localStorage.removeItem(KEY);init();tab='products';render()}}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'||e.target.id==='qs'||e.target.id==='qkq'){const id=e.target.id;if(id==='q')q=e.target.value;else if(id==='qs')qs=e.target.value;else qkq=e.target.value;const p=e.target.selectionStart;render();const n=$('#'+id);n.focus();n.setSelectionRange(p,p)}
+  if(e.target.closest('#dlg')&&$('#p_conv'))prev();
+});
+document.addEventListener('change',e=>{
+  const t=e.target,m=cur(),F=S.families.find(x=>x.id===curF),v=t.value;
+  if(t.id==='rf'){const f=t.files[0];if(f)f.text().then(x=>{try{const d=JSON.parse(x);if(!Array.isArray(d.products)||!Array.isArray(d.menus))throw 0;pend=d;restoreDlg(d)}catch(e){msgDlg('ไฟล์ไม่ถูกต้อง ใช้ไฟล์ .json ที่สำรองจากแอปนี้เท่านั้น')}});t.value='';return}
+  if(t.id==='img'){if(t.files[0])readImg(t.files[0],d=>{m.img=d;render()});return}
+  if(t.id==='qc'){qc=v}else if(t.id==='qm'){qm=v;curM=null}else if(t.id==='selM')curM=v;else if(t.id==='selF')curF=v;
+  else if(t.id==='mn')m.name=v;else if(t.id==='ml')m.lao=v;else if(t.id==='mc')m.cat=v;
+  else if(t.id==='price'){(tab==='family'?F:m)[tab==='family'?'price':'manual']=+v}
+  else if(t.id==='bt')m.batches=Math.max(1,+v||1);
+  else if(t.id==='cpM'&&v){const s=M(v);m.lines=s.lines.map(l=>[...l]);if(m.name==='เมนูทดสอบใหม่')m.name=s.name+' (test)'}
+  else if(t.id==='addL'&&v){m.lines.push([v,0])}
+  else if(t.classList.contains('ln'))m.lines[+t.dataset.i][1]=+v;
+  else if(t.id==='fn')F.name=v;else if(t.id==='fl')F.lao=v;
+  else if(t.id==='addI'&&v){const[k,r]=v.split(':');F.items.push({t:k,r,q:1})}
+  else if(t.classList.contains('fq'))F.items[+t.dataset.i].q=+v;
+  else if(t.id==='cv')S.cfg.vat=+v;else if(t.id==='ct')S.cfg.target=+v||35;else if(t.id==='cr')S.cfg.round=+v||1;
+  else if(t.closest('#dlg'))return;
+  render();
+});
+init();render();
+</script></body></html>
